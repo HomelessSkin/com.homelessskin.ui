@@ -34,7 +34,11 @@ namespace UI
             if (delta.magnitude > ScrollEnd)
                 Items[index].anchoredPosition += ScrollSpeed * dt * delta;
             else
+            {
+                Items[index].anchoredPosition = Positions[index];
+
                 Positions.Remove(index);
+            }
         }
     }
 }
