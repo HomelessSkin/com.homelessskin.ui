@@ -33,7 +33,7 @@ namespace UI
         [SerializeField] protected GameObject[] Targets;
 
         [Space]
-        [SerializeField] protected List<OuterInput> Inputs;
+        [SerializeField] protected List<ButtonInput> Inputs;
 
         public virtual void Press()
         {
@@ -62,7 +62,7 @@ namespace UI
             if (Inputs != null)
                 for (int i = 0; i < Inputs.Count; i++)
                     if (Inputs[i] != null && !string.IsNullOrEmpty(Inputs[i].Title))
-                        Sys.Add_M(Inputs[i], World.DefaultGameObjectInjectionWorld.EntityManager);
+                        StructedInput.Send<string>(Inputs[i].Title, Inputs[i].Payload);
         }
 
         public override void OnPointerDown(PointerEventData eventData)
@@ -88,12 +88,12 @@ namespace UI
                 Label.text = name;
         }
         public void SetSibling(int index) => transform.SetSiblingIndex(index);
-        public void AddInput(OuterInput input)
+        public void AddInput(string title, string payload)
         {
             if (Inputs == null)
-                Inputs = new List<OuterInput>();
+                Inputs = new List<ButtonInput>();
 
-            Inputs.Add(input);
+            Inputs.Add(new ButtonInput { Title = title, Payload = payload });
         }
         public void RemoveAllInputs() => Inputs.Clear();
         public void InitAsDropItem(UnityAction<int> call, int index, string name)
@@ -107,5 +107,12 @@ namespace UI
         public void AddListener(UnityAction action) => OnClick.AddListener(action);
         [Obsolete("UnityEvent's inside MenuButton class is obsolete! Use RemoveAllInputs method instead!")]
         public void RemoveAllListeners() => OnClick.RemoveAllListeners();
+
+        [Serializable]
+        public class ButtonInput
+        {
+            public string Title;
+            public string Payload;
+        }
     }
 }

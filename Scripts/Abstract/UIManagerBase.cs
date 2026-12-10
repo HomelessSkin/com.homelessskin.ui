@@ -94,6 +94,7 @@ namespace UI
         protected class Logger : WindowBase
         {
             [Space]
+            public bool Enabled;
             public Type _Type;
             public TMP_Text LogText;
 
@@ -140,7 +141,7 @@ namespace UI
                     for (int t = 0; t < list.Count; t++)
                         Console += $"{list[t]}|";
 
-                    if (LogText)
+                    if (Enabled && LogText)
                         LogText.text = Console.Replace("|", "");
                 }
                 void AsPopUp()
@@ -198,32 +199,21 @@ namespace UI
                 return;
 
             var command = value.Split();
-            var outer = new OuterInput(command[0].Replace("_", " "));
+            var title = command[0].Replace("_", " ");
+            var message = "";
 
             if (command.Length > 1)
-            {
-                outer.Message = "";
                 for (int c = 1; c < command.Length; c++)
                 {
                     var parameter = command[c].Trim().Split("=");
 
                     if (parameter.Length == 2)
-                        switch (parameter[0].ToLower())
-                        {
-                            case "title":
-                            outer.Title = parameter[1].Replace("_", " ");
-                            break;
-
-                            case "nick":
-                            outer.Agent = parameter[1];
-                            break;
-                        }
+                    { }
                     else
-                        outer.Message += $"{parameter[0]} ";
+                        message += $"{parameter[0]} ";
                 }
-            }
 
-            Sys.Add_M(outer, World.DefaultGameObjectInjectionWorld.EntityManager);
+            StructedInput.Send<string>(title, message);
         }
         #endregion
 
